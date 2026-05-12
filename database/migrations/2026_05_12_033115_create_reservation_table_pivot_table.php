@@ -24,6 +24,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('reservation_table_pivot');
+        Schema::dropIfExists('reservation_table');
     }
 };

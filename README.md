@@ -17,6 +17,33 @@ Puertos usados por defecto en este proyecto:
 
 Si alguno esta ocupado, el script de arranque busca un puerto libre y actualiza .env automaticamente.
 
+## Laboratorio: Modelado de Dominio con Eloquent
+
+Este proyecto cumple con los siguientes requerimientos:
+
+1.  **10 Tablas y Migraciones**: Se implementaron tablas para `users`, `employees`, `roles`, `tables`, `reservations`, `reservation_table`, `time_slots`, `statuses`, `payments` y `reviews`. Todas con métodos `up()` y `down()`.
+2.  **Modelos Eloquent**: 10 modelos creados, incluyendo el modelo pivot `ReservationTable`. Todos cuentan con `$fillable` y `$casts`.
+3.  **Relaciones**: Se definieron más de 5 relaciones (1:1, 1:N, N:M) en ambos modelos involucrados.
+4.  **Consultas Eloquent**: Se implementaron 5 consultas demo en `ReservationController`.
+5.  **Eager Loading**: Se utiliza en la consulta de reservas con mesas para evitar el problema N+1.
+6.  **Seeder**: `DatabaseSeeder` genera más de 10,000 registros coherentes.
+
+### Endpoints de Prueba
+
+#### Consultas Requeridas (Demo)
+- `GET /demo/user/{id}/reservations`: Reservas de un usuario (Filtro y Orden).
+- `GET /demo/reservations-tables`: Reservas con sus mesas (Eager Loading).
+- `GET /demo/confirmed`: Reservas con estado "Confirmed" (Filtro por relación).
+- `GET /demo/large-tables`: Mesas con capacidad >= 4 (Filtro simple).
+- `GET /demo/reviews-users`: Reviews con datos de usuario (Relación).
+
+#### CRUD Reservas
+- `GET /reservations`: Listado paginado.
+- `POST /reservations`: Crear reserva.
+- `GET /reservations/{id}`: Detalle de reserva.
+- `PUT /reservations/{id}`: Actualizar reserva.
+- `DELETE /reservations/{id}`: Eliminar reserva.
+
 ## Comando unico para levantar todo
 
 Ejecuta desde la raiz del proyecto:

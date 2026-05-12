@@ -21,6 +21,11 @@ class Reservation extends Model
         'guests_count'
     ];
 
+    protected $casts = [
+        'reservation_date' => 'date',
+        'guests_count' => 'integer',
+    ];
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
@@ -43,7 +48,7 @@ class Reservation extends Model
 
     public function tables(): BelongsToMany
     {
-        return $this->belongsToMany(Table::class);
+        return $this->belongsToMany(Table::class)->using(ReservationTable::class);
     }
 
     public function payment(): HasOne

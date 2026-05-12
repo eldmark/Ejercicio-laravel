@@ -12,8 +12,13 @@ class Table extends Model
 
     protected $fillable = ['number', 'capacity', 'location'];
 
+    protected $casts = [
+        'number' => 'integer',
+        'capacity' => 'integer',
+    ];
+
     public function reservations(): BelongsToMany
     {
-        return $this->belongsToMany(Reservation::class);
+        return $this->belongsToMany(Reservation::class)->using(ReservationTable::class);
     }
 }
